@@ -21,19 +21,6 @@ interface BlockEditorBlockProps {
   numberedIndex: number;
 }
 
-// Markdown shortcut patterns
-const MD_SHORTCUTS: Record<string, BlockType> = {
-  '# ':    'heading_1',
-  '## ':   'heading_2',
-  '### ':  'heading_3',
-  '- ':    'bulleted_list',
-  '* ':    'bulleted_list',
-  '1. ':   'numbered_list',
-  '[] ':   'todo',
-  '> ':    'quote',
-  '--- ':  'divider',
-};
-
 export default function BlockEditorBlock({
   block, isFocused, onFocus, onChange, onKeyDown, onDelete, onTypeChange, onCheckToggle, numberedIndex
 }: BlockEditorBlockProps) {
@@ -42,27 +29,16 @@ export default function BlockEditorBlock({
   const blockRef = useRef<HTMLDivElement>(null);
   const anchorRef = useRef<HTMLElement | null>(null);
 
+  // Slash command trigger — no markdown shortcuts
   const handleChange = useCallback((content: string) => {
-    // Check for slash command trigger
     if (content.startsWith('/') && block.type === 'paragraph') {
       setMenuFilter(content.slice(1));
       setShowMenu(true);
     } else if (showMenu) {
       setShowMenu(false);
     }
-
-    // Check for markdown shortcuts
-    for (const [pattern, type] of Object.entries(MD_SHORTCUTS)) {
-      if (content === pattern || content.endsWith(pattern)) {
-        onTypeChange(type);
-        onChange('');
-        setShowMenu(false);
-        return;
-      }
-    }
-
     onChange(content);
-  }, [block.type, showMenu, onChange, onTypeChange]);
+  }, [block.type, showMenu, onChange]);
 
   const handleMenuSelect = (type: BlockType) => {
     setShowMenu(false);
@@ -88,21 +64,21 @@ export default function BlockEditorBlock({
   const renderBlock = () => {
     const commonProps = { block, isFocused, onFocus, onChange: handleChange, onKeyDown, onCheckToggle };
     switch (block.type) {
-      case 'paragraph':    return <ParagraphBlock {...commonProps} />;
+      case 'paragraph':     return <ParagraphBlock {...commonProps} />;
       case 'heading_1':
       case 'heading_2':
-      case 'heading_3':    return <HeadingBlock {...commonProps} />;
-      case 'todo':         return <TodoBlock {...commonProps} />;
+      case 'heading_3':     return <HeadingBlock {...commonProps} />;
+      case 'todo':          return <TodoBlock {...commonProps} />;
       case 'bulleted_list': return <BulletedListBlock {...commonProps} />;
       case 'numbered_list': return <NumberedListBlock {...commonProps} numberedIndex={numberedIndex} />;
-      case 'quote':        return <QuoteBlock {...commonProps} />;
-      case 'callout':      return <CalloutBlock {...commonProps} />;
-      case 'code':         return <CodeBlock {...commonProps} />;
-      case 'divider':      return <DividerBlock block={block} onKeyDown={onKeyDown} />;
-      case 'toggle':       return <ToggleBlock {...commonProps} />;
-      case 'image':        return <ImageBlock {...commonProps} />;
-      case 'file':         return <FileBlock {...commonProps} />;
-      default:             return <ParagraphBlock {...commonProps} />;
+      case 'quote':         return <QuoteBlock {...commonProps} />;
+      case 'callout':       return <CalloutBlock {...commonProps} />;
+      case 'code':          return <CodeBlock {...commonProps} />;
+      case 'divider':       return <DividerBlock block={block} onKeyDown={onKeyDown} />;
+      case 'toggle':        return <ToggleBlock {...commonProps} />;
+      case 'image':         return <ImageBlock {...commonProps} />;
+      case 'file':          return <FileBlock {...commonProps} />;
+      default:              return <ParagraphBlock {...commonProps} />;
     }
   };
 

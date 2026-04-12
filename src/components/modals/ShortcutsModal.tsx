@@ -31,19 +31,6 @@ export default function ShortcutsModal({ isOpen, onClose }: ShortcutsModalProps)
         { keys: ['Shift', 'Tab'], label: 'Outdent' },
       ]
     },
-    {
-      title: 'Markdown Shortcuts',
-      items: [
-        { keys: ['#', 'Space'], label: 'Heading 1' },
-        { keys: ['##', 'Space'], label: 'Heading 2' },
-        { keys: ['###', 'Space'], label: 'Heading 3' },
-        { keys: ['-', 'Space'], label: 'Bulleted list' },
-        { keys: ['1.', 'Space'], label: 'Numbered list' },
-        { keys: ['[]', 'Space'], label: 'To-do list' },
-        { keys: ['>', 'Space'], label: 'Quote' },
-        { keys: ['---'], label: 'Divider' },
-      ]
-    }
   ];
 
   return (

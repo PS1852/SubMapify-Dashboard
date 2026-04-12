@@ -349,7 +349,7 @@ export function ImageBlock({ block, onChange, onKeyDown }: BlockProps) {
             onClick={e => { e.stopPropagation(); fileInputRef.current?.click(); }}
             title="Change image"
           >
-            Change
+            change
           </button>
         </div>
       ) : (
